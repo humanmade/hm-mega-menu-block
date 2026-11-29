@@ -1,8 +1,9 @@
 # How to Use the HM Mega Menu Block Plugin
 
-https://www.loom.com/embed/b91514e4eb2b4d939f128ac194b13c7d?sid=58fd2f1e-5b2b-4e40-ba1a-da8210c8c54c
-
 This guide explains how to create and customize a mega menu using the HM Mega Menu Block plugin.
+
+https://github.com/user-attachments/assets/752c6214-ad3b-4dfb-a687-ad3826f2279a
+
 
 ---
 
@@ -97,9 +98,19 @@ Commits in the `release` branch may be [tagged for installation via packagist](h
 
 ## Changelog
 
-### 1.1.5
+### 1.1.7
 
 - Eliminate unwanted horizontal scrolling on long pages by using 100% max width on full-width menus instead of 100vw
+
+### 1.1.6
+
+- Accepts `composer/installers` 1.x as well as 2.x, so sites still on 1.x can install the plugin.
+
+### 1.1.5
+
+- Keeps taps working inside the core Navigation overlay while another menu is open. A tap no longer closes the open panel before its click lands, so the tapped item opens.
+- Updates the tutorial video in the README.
+- Requires `composer/installers`, so Composer installs the plugin into `plugins/`.
 
 ### 1.1.4
 
