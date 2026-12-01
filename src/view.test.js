@@ -131,6 +131,38 @@ describe( 'mega menu focus handling', () => {
 		expect( context.menuOpenedBy.click ).toBe( true );
 	} );
 
+	it( 'keeps leaving focus to the click when the tap focuses in a later task', () => {
+		// Chrome dispatches a tap's mouse events, and so its focus, in a later
+		// task than pointerup.
+		jest.useFakeTimers();
+		actions.handlePointerDown( { button: 0 } );
+		actions.handlePointerUp();
+		jest.advanceTimersByTime( 100 );
+
+		actions.handleOutsideFocus( {
+			target: document.getElementById( 'outside' ),
+		} );
+		jest.useRealTimers();
+
+		expect( context.menuOpenedBy.click ).toBe( true );
+	} );
+
+	it( 'does not end a press with the timeout of the press before it', () => {
+		jest.useFakeTimers();
+		actions.handlePointerDown( { button: 0 } );
+		actions.handlePointerUp();
+		jest.advanceTimersByTime( 900 );
+		actions.handlePointerDown( { button: 0 } );
+		jest.advanceTimersByTime( 200 );
+
+		actions.handleOutsideFocus( {
+			target: document.getElementById( 'outside' ),
+		} );
+		jest.useRealTimers();
+
+		expect( context.menuOpenedBy.click ).toBe( true );
+	} );
+
 	it( 'treats a key press as keyboard focus even if a press never clicked', () => {
 		actions.handlePointerDown( { button: 0 } );
 		actions.handleMenuKeydown( { key: 'Tab' } );
