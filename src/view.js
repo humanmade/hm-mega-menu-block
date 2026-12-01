@@ -27,6 +27,21 @@ const openMenus = new WeakSet();
  */
 let isPointerDown = false;
 
+/**
+ * Timer that ends a press which never produced a click.
+ */
+let pressTimeout;
+
+/**
+ * How long after pointerup a press can still be waiting for its click, in ms.
+ *
+ * Chrome dispatches a tap's mouse events, and the focus and click with them, in
+ * a later task than pointerup, so a zero-delay timeout often ends the press
+ * before its focus. This only has to outlast that gap: the click, a key press or
+ * pointercancel ends the press first.
+ */
+const PRESS_TIMEOUT = 1000;
+
 const { state, actions } = store('hm-blocks/hm-mega-menu-block', {
 	state: {
 		get isMenuOpen() {
@@ -102,14 +117,16 @@ const { state, actions } = store('hm-blocks/hm-mega-menu-block', {
 				return;
 			}
 
+			// A new press isn't ended by the timeout of the one before it.
+			clearTimeout( pressTimeout );
 			isPointerDown = true;
 		},
 
 		handlePointerUp() {
-			// The tap's focus and click run before the timeout, so they still see the press.
-			setTimeout( () => {
+			clearTimeout( pressTimeout );
+			pressTimeout = setTimeout( () => {
 				isPointerDown = false;
-			} );
+			}, PRESS_TIMEOUT );
 		},
 
 		handlePointerCancel() {
