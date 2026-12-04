@@ -98,6 +98,10 @@ Commits in the `release` branch may be [tagged for installation via packagist](h
 
 ## Changelog
 
+### 1.1.7
+
+- Eliminate unwanted horizontal scrolling on long pages by using 100% max width on full-width menus instead of 100vw
+
 ### 1.1.6
 
 - Accepts `composer/installers` 1.x as well as 2.x, so sites still on 1.x can install the plugin.
